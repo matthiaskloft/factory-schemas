@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/matthiaskloft/factory-spec-schema/main/task/0.1.0.json",
+  "schema_version": "0.1.0",
+  "kind": "task",
+  "repo": "example-owner/example-repo",
+  "issue": 42,
+  "title": "Report the schema version in check_ledger",
+  "problem": "check_ledger does not say which schema version it validated against, so users cannot tell whether a pass is still current after an upgrade.",
+  "non_goals": [
+    "Migrating ledgers between schema versions."
+  ],
+  "assumptions": [
+    "The version string comes from the vendored schema, not from the ledger header."
+  ],
+  "clarifications": [
+    {
+      "question": "Should the version also appear in exports?",
+      "answer": "No, only in check_ledger."
+    }
+  ],
+  "interface": [
+    {
+      "kind": "mcp_tool",
+      "name": "check_ledger",
+      "signature": "result gains a schema_version: str field",
+      "change": "changed"
+    }
+  ],
+  "change_level": {
+    "rung": 2,
+    "justification": "The existing result gains one field; no new function is needed."
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "check_ledger returns schema_version equal to the vendored schema's version.",
+      "verified_by": "test"
+    },
+    {
+      "id": "AC-2",
+      "statement": "docs/tools.md lists the new field.",
+      "verified_by": "review"
+    }
+  ],
+  "edge_cases": [
+    "A ledger without a header still reports the vendored version."
+  ],
+  "affected_files": [
+    {
+      "path": "src/example/check.py",
+      "change": "modified"
+    },
+    {
+      "path": "tests/test_check_version.py",
+      "change": "new"
+    },
+    {
+      "path": "docs/tools.md",
+      "change": "modified"
+    }
+  ],
+  "dependencies": [],
+  "risk": {
+    "level": "low",
+    "reason": "Additive field in an existing result."
+  },
+  "size": "S",
+  "docs_to_update": [
+    "docs/tools.md",
+    "CHANGELOG.md"
+  ]
+}
