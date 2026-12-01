@@ -16,7 +16,7 @@ import sys
 import jsonschema
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-URL = "https://raw.githubusercontent.com/matthiaskloft/factory-spec-schema/main/{}"
+URL = "https://raw.githubusercontent.com/matthiaskloft/factory-schemas/main/{}"
 
 
 def main() -> int:
