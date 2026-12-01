@@ -1,4 +1,4 @@
-# factory-spec-schema
+# factory-schemas
 
 JSON Schema for the task specs written by an agent-driven development workflow and approved by a
 person before implementation. Each spec lives in the repository it changes, at
@@ -6,7 +6,7 @@ person before implementation. Each spec lives in the repository it changes, at
 
 | Version | File | URL |
 |---|---|---|
-| task 0.1.0 (not yet released) | [`task/0.1.0.json`](task/0.1.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-spec-schema/main/task/0.1.0.json` |
+| task 0.1.0 (not yet released) | [`task/0.1.0.json`](task/0.1.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-schemas/main/task/0.1.0.json` |
 
 An example spec is in [`examples/`](examples/).
 
